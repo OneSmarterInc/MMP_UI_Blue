@@ -85,7 +85,8 @@ export async function verify({
   await text("2026-11-01");
   await select(1);
   await input("Activity date").fill("2026-11-04");
-  await input("Reissue").check();
+  assert.equal(await input("Reissue").isEditable(), true);
+  await input("Reissue").fill("Y");
   await accept("Submit");
   await accept("Payment Details");
   assert.equal(await input("Check number").inputValue(), "850002");

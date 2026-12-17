@@ -46,7 +46,7 @@ function CheckMenu() {
   );
 }
 export function Cycle() {
-  const { id, values } = useWork(),
+  const { id } = useWork(),
     extract = id === "CheckExtraction",
     proof = id === "CheckProofs";
   const [testing, test] = useState(false);
@@ -59,18 +59,21 @@ export function Cycle() {
             options={["Regular", "Mid-Month", "Bonus"]}
           />
           <Field label="Payment Period" name="Payment period" kind="period" />
-          <Field label="Plan" kind="read" />
+          <Field label="Plan" />
+          {!proof && <Field label="Message" />}
           {extract && (
             <Field
               label="Print AS400 Proof Lists"
               name="Print AS400 proof lists"
-              kind="check"
+              hint="Y or N"
             />
           )}
         </div>
-        <p className="runStatus" role="status">
-          {testing ? "Testing progress indicator…" : values.Message}
-        </p>
+        {testing && (
+          <p className="runStatus" role="status">
+            Testing progress indicator…
+          </p>
+        )}
       </Panel>
       <Actions
         labels={
@@ -122,7 +125,7 @@ function Master() {
         />
       </Panel>
       <Panel title="Benefits and reductions">
-        <Fields items="Tax exclusion amount:number|Exclusion expiration date:date|Unadjusted amount:number|Reductions:read|Current benefit:read|Last amount:read|Beneficiary effective date:date" />
+        <Fields items="Tax exclusion amount:number|Exclusion expiration date:date|Unadjusted amount:number|Reductions:number|Current benefit:number|Last amount:read|Beneficiary effective date:date" />
         <div className="actions">
           {[
             "Reduction Details",
@@ -189,7 +192,7 @@ function Registers() {
           <Field label="From Check Date" name="From date" kind="date" />
           <Field label="To Check Date" name="To date" kind="date" />
           <Field label="Number of Copies" name="Copies" kind="number" />
-          <Field label="AS400" name="AS400 output" kind="check" />
+          <Field label="AS400" name="AS400 output" hint="Y or N" />
         </div>
         <div className="registerChoices">
           <Choices
@@ -225,7 +228,7 @@ export const checks = {
   CheckPrint: () => (
     <>
       <Panel title="Print range">
-        <Fields items="Plan:read|First check number|Check date:date|Last check number" />
+        <Fields items="Plan|First check number|Check date:date|Last check number" />
       </Panel>
       <footer>
         <Related ids={["CheckAlign", "CheckPrintUpdate"]} />

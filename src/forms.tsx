@@ -52,10 +52,12 @@ export function Field({
   label,
   name = label,
   kind = "text",
+  hint,
 }: {
   label: string;
   name?: string;
   kind?: Kind;
+  hint?: string;
 }) {
   const { values, set } = useWork();
   const v = values[name] ?? "";
@@ -110,7 +112,7 @@ export function Field({
                 ? "YYYY"
                 : kind === "read"
                   ? "—"
-                  : ""
+                  : (hint ?? "")
           }
           onChange={(e) => set(name, e.target.value)}
         />

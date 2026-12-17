@@ -10,31 +10,24 @@ export function Audit() {
     </Panel>
   );
 }
-export function CheckValues({ read = false }: { read?: boolean }) {
+export function CheckValues({ history = false }: { history?: boolean }) {
   return (
     <>
       <Panel title="Check information">
         <Fields
-          read={read}
           items={
-            "Payment period:period|Check number|Check code|Check date:date|Check status|Status description:read|Status date:date|Change status:select|" +
-            (read
-              ? "Check code description|Tax year"
-              : "Check sequence|Generate tax record:check")
+            "Payment period:period|Check number|Check code|Check date:date|Check status|Status description|Status date:date|" +
+            (history
+              ? "Check code description|Tax year:year"
+              : "Change status:select|Check sequence|Generate tax record:check")
           }
         />
       </Panel>
       <Panel title="Payment classification">
-        <Fields
-          read={read}
-          items="Check type|Check type description:read|Payment type|Payment type description:read|Plan code|Plan description:read|Type code|Type description:read|Form code|Form description:read"
-        />
+        <Fields items="Check type|Check type description|Payment type|Payment type description|Plan code|Plan description|Type code|Type description|Form code|Form description" />
       </Panel>
       <Panel title="Earnings, taxes and deductions">
-        <Fields
-          read={read}
-          items="Gross earnings:number|Tax exclusion:number|Federal taxable gross:number|State taxable gross:number|City taxable gross:number|Federal tax:number|State tax:number|Medical deduction:number|Miscellaneous deductions:number|Net check:read"
-        />
+        <Fields items="Gross earnings:number|Tax exclusion:number|Federal taxable gross:number|State taxable gross:number|City taxable gross:number|Federal tax:number|State tax:number|Medical deduction:number|Miscellaneous deductions:number|Net check:number" />
       </Panel>
     </>
   );
@@ -103,7 +96,7 @@ function Detail() {
             (demand
               ? "Check sequence|"
               : "Effective date:date|End date:date|") +
-            "Earning or deduction code:select|Detail sequence|Amount:number"
+            "Earning or deduction code|Detail sequence|Amount:number"
           }
         />
         <Fields
@@ -124,7 +117,7 @@ function Totals() {
         <Fields
           items={
             (demand ? "" : "As of date:date|") +
-            "Earnings:read|Deductions:read|Gross amount:read"
+            "Earnings:number|Deductions:number|Gross amount:number"
           }
         />
       </Panel>

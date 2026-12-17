@@ -28,7 +28,7 @@ function Methods() {
   return (
     <>
       <Panel title="Payment information">
-        <Fields items="Effective date:date|End date:date|Gross amount:read|Tax:read|Net amount:read" />
+        <Fields items="Effective date:date|End date:date|Gross amount:number|Tax:number|Net amount:number" />
       </Panel>
       <Panel title="Bank details">
         <div className="bankOptions">
@@ -37,7 +37,7 @@ function Methods() {
         </div>
       </Panel>
       <Panel title="Current bank">
-        <Fields read items="Bank ID|Bank name|City|Status" />
+        <Fields items="Bank ID|Bank name|City:read|Status" />
       </Panel>
       <Audit />
       <Actions labels="Delete|Cancel|Review">
@@ -94,7 +94,10 @@ function History() {
       <Related ids={["PaymentDetail", "PaymentHistoryReports"]} />
       {active && (
         <Dialog title="Payment activity" close={clear}>
-          <Fields items="Check number:read|Check code:read|Check sequence:read|Activity date:date|Reissue:check" />
+          <Fields items="Check number|Check code|Check sequence|Activity date:date" />
+          <div className="fields">
+            <Field label="Reissue" hint="Y or N" />
+          </div>
           <div className="actions">
             <Button onClick={clear}>Cancel</Button>
             <Link
@@ -137,7 +140,7 @@ function Reports() {
 export const payments = {
   PaymentDetail: () => (
     <>
-      <CheckValues read />
+      <CheckValues history />
       <footer>
         <Related ids={["PaymentDetailED"]} />
         <Actions labels="Close|Edit" />
@@ -147,10 +150,7 @@ export const payments = {
   PaymentDetailED: () => (
     <>
       <Panel title="Payment reference">
-        <Fields
-          read
-          items="Check number|Check code|Check date|Payment period"
-        />
+        <Fields items="Check number|Check code:read|Check date:read|Payment period:period" />
       </Panel>
       <Records title="Payment earnings and deductions" verb="" />
     </>

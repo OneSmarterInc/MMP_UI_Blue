@@ -108,7 +108,6 @@ nav {
   border-bottom: 1px solid var(--border);
 }
 nav button,
-.secondary,
 .btn {
   display: inline-flex;
   align-items: center;
@@ -124,21 +123,18 @@ nav button,
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-nav button,
-.secondary {
+nav button {
   min-height: 37px;
   padding: 7px 14px;
   font-size: 13px;
 }
-nav .picker {
-  margin-right: auto;
-  gap: 9px;
-}
 nav button:hover:enabled,
-.secondary:hover,
 .btn:hover:enabled {
   background: #f0f5fa;
   border-color: #849eb7;
+}
+.workspace > nav {
+  justify-content: flex-end;
 }
 main {
   padding: clamp(24px, 2.4vw, 38px) var(--page-gap) 40px;
@@ -570,16 +566,6 @@ dialog {
 dialog::backdrop {
   background: #14263d66;
 }
-.modalContent {
-  padding: 20px;
-}
-.modalTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  gap: 10px;
-}
 dialog dl > div {
   display: flex;
   justify-content: space-between;
@@ -592,31 +578,6 @@ dialog dd {
 dialog input {
   height: 38px;
   padding: 0 10px;
-}
-.results {
-  margin-top: 14px;
-  max-height: 55vh;
-  overflow: auto;
-}
-.results a {
-  display: block;
-  color: #24344a;
-  text-decoration: none;
-  padding: 9px 10px;
-  border-bottom: 1px solid #e0e7ed;
-  outline-offset: -2px;
-}
-.results a:hover,
-.results a:focus-visible {
-  background: #edf1f6;
-}
-.results a[aria-current] {
-  background: #f9eef0;
-  color: #a41e2b;
-}
-.results small {
-  display: block;
-  color: #56697e;
 }
 
 dialog {
@@ -758,17 +719,11 @@ dialog p {
     font-size: 12px;
     padding: 7px 9px;
   }
-  .modalContent {
-    padding: 16px;
-  }
   .choice span {
     padding-inline: 10px;
   }
 }
 @media (max-width: 350px) {
-  nav .picker svg {
-    display: none;
-  }
   nav button {
     padding: 6px;
   }
@@ -812,9 +767,6 @@ dialog p {
   }
 }
 @media (max-width: 380px) {
-  nav .picker svg {
-    display: none;
-  }
   nav button {
     padding: 6px;
   }

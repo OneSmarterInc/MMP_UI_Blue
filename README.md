@@ -11,7 +11,7 @@ Set-Location D:\MMP_Screens
 npm.cmd run dev
 ```
 
-Open [MMP Screens](http://127.0.0.1:5180/). Use the left navigation to open all 48 options in the seven workbook groups, including report previews. On a narrow display choose **Open screens**. Use **All screens** to search by title, file or design number. Previous and Next follow document order. Related links and action buttons follow the demo workflows.
+Open [MMP Screens](http://127.0.0.1:5180/). Use the left navigation to open all 48 options in the seven workbook groups, including report previews. On a narrow display choose **Open screens**. Previous and Next follow document order. Related links and action buttons follow the demo workflows.
 
 The original-layout Word wireframes identify textbox positions. The Blue preview accepts typing in matching legacy boxes, including check plan and proof options. For AS400 and Reissue, enter Y or N. Typing updates the current form. Saving follows each screen’s existing demo actions.
 

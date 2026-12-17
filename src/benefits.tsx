@@ -12,7 +12,7 @@ function Quote() {
         />
       </Panel>
       <Panel title="Service credits" half>
-        <Fields items="Reciprocal credits:number|Past credits:number|Future credits:number|Total pension credits:read|Vesting credits:number" />
+        <Fields items="Reciprocal credits:number|Past credits:number|Future credits:number|Total pension credits:number|Vesting credits:number" />
       </Panel>
       <Panel title="Wage adjustments" half>
         <div className="scroll">
@@ -74,20 +74,14 @@ function Amounts() {
   return (
     <>
       <Panel title="Benefit calculation">
-        <Fields
-          read
-          items="Type|Form|Future benefit|Other benefit|Unadjusted benefit|QDRO reduction|Early reduction|Joint and survivor reduction|Member benefit|Survivor benefit|Early factor|Joint and survivor factor|Late factor"
-        />
+        <Fields items="Type|Form|Future benefit:number|Other benefit:number|Unadjusted benefit:number|QDRO reduction:number|Early reduction:number|Joint and survivor reduction:number|Member benefit:number|Survivor benefit:number|Early factor:number|Joint and survivor factor:number|Late factor:number" />
       </Panel>
       <Actions labels="Cancel">
         <Button onClick={() => open(true)}>Late Adjustment Details</Button>
       </Actions>
       {late && (
         <Dialog title="Late adjustment details" close={() => open(false)}>
-          <Fields
-            read
-            items="Benefit at normal retirement age|Calculated amount|Benefit at pension start date|Selected value"
-          />
+          <Fields items="Benefit at normal retirement age:number|Calculated amount:number|Benefit at pension start date:number|Selected value:number" />
           <Button onClick={() => open(false)}>Close</Button>
         </Dialog>
       )}
@@ -178,16 +172,10 @@ function Hours() {
   return (
     <>
       <Panel title="Contribution">
-        <Fields
-          read
-          items="Component|Contribution rate|Payment amount|Receipt date|Deposit date|Entry date|Type code|Type description|Unit|Member employer"
-        />
+        <Fields items="Component|Contribution rate:number|Payment amount:number|Receipt date:date|Deposit date:date|Entry date:date|Type code|Type description|Unit|Member employer" />
       </Panel>
       <Panel title="Transaction">
-        <Fields
-          read
-          items="Transaction|Adjustment reason|Activity code|Activity description|Activity date|Reciprocal transaction|Vesting flag|Credit update|Purchase date|Units purchased"
-        />
+        <Fields items="Transaction|Adjustment reason|Activity code|Activity description|Activity date:date|Reciprocal transaction|Vesting flag|Credit update|Purchase date:date|Units purchased:number" />
       </Panel>
       <Actions labels="Close" />
     </>

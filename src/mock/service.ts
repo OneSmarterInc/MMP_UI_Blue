@@ -42,6 +42,10 @@ const print: Partial<Record<Id, Id>> = {
   CheckReports: "ProofListSUB",
   PaymentHistoryReports: "PaymentHistoryReportSUB",
 };
+const flag = (value?: string) => (value ?? "").trim().toLowerCase();
+const yes = (value?: string) => /^(y|yes)$/.test(flag(value));
+const validFlag = (value?: string) => /^(y(es)?|n(o)?)?$/.test(flag(value));
+
 function command(
   page: Id,
   action: string,
@@ -212,8 +216,9 @@ function command(
       v["Activity date"] < detail("PaymentDetail", record)["Check date"]
     )
       return error("Enter an activity date on or after the payment date.");
+    if (!validFlag(v.Reissue)) return error("Enter Y or N for Reissue.");
     const target = rowKey("PaymentDetail", record || key);
-    const status = v.Reissue ? "Reissue requested" : "Reviewed";
+    const status = yes(v.Reissue) ? "Reissue requested" : "Reviewed";
     db.edits[target] = {
       ...db.edits[target],
       "Check status": status,
@@ -248,6 +253,8 @@ function command(
   ) {
     if (!validPeriod(v["Payment period"]))
       return error("Use MMYYYY for the payment period, for example 122026.");
+    if (page === "CheckExtraction" && !validFlag(v["Print AS400 proof lists"]))
+      return error("Enter Y or N for Print AS400 Proof Lists.");
     if (db.period !== v["Payment period"] || db.cycle !== v["Check type"]) {
       db.run = {};
       delete db.edits.register;
@@ -277,7 +284,7 @@ function command(
         Message: db.run.stage + " · " + members.length + " recipients",
       },
       next: "CheckProofs",
-      preview: v["Print AS400 proof lists"]
+      preview: yes(v["Print AS400 proof lists"])
         ? report("ProofListSUB")
         : undefined,
     });
@@ -344,7 +351,12 @@ function command(
     if (page === "PaymentHistoryReports") db.range = { ...v };
     else {
       if (!/^[1-9]\d?$/.test(v.Copies)) return error("Enter 1 to 99 copies.");
-      db.edits.register = { ...v };
+      if (!validFlag(v["AS400 output"]))
+        return error("Enter Y or N for AS400.");
+      db.edits.register = {
+        ...v,
+        "AS400 output": yes(v["AS400 output"]) ? "yes" : "",
+      };
     }
   }
   if (page === "DemandProofs" || action === "Print / Generate Demand Checks") {

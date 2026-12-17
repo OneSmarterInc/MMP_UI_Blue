@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, useLocation, useNavigate } from "react-router-dom";
-import { routes as screens } from "./routes";
+import {
+  BrowserRouter,
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import { route, routes as screens } from "./routes";
+import { pensionOptions } from "./pensionOptions";
 import { DemoMenu } from "./DemoMenu";
 import { initialize, service } from "./services";
 import { Work } from "./Work";
@@ -157,67 +163,77 @@ function Picker({
   );
 }
 
-const icons: Record<Section, ReactNode> = {
-  Overview: (
-    <>
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </>
-  ),
-  Search: (
-    <>
-      <circle cx="10.5" cy="10.5" r="7.5" />
-      <path d="m16 16 5 5" />
-    </>
-  ),
-  Manage: (
-    <>
-      <path d="M4 6h8m4 0h4M4 18h8m4 0h4M4 12h2m4 0h10" />
-      <circle cx="14" cy="6" r="2" />
-      <circle cx="8" cy="12" r="2" />
-      <circle cx="14" cy="18" r="2" />
-    </>
-  ),
-  Reports: (
-    <>
-      <path d="M5 3h10l4 4v14H5zM14 3v5h5M9 16v-3m3 3v-6m3 6v-2" />
-    </>
-  ),
-};
-function Sidebar({ open }: { open: (section: Section) => void }) {
+function Sidebar({ current, open }: { current: Screen; open: () => void }) {
+  const activeGroup = pensionOptions.find((group) =>
+    group.options.some(([, id]) => id === current.id),
+  )?.title;
+  const [group, selectGroup] = useState<string | undefined>(activeGroup);
+  const [expanded, showMenu] = useState(false);
+  useEffect(() => {
+    selectGroup(activeGroup);
+    showMenu(false);
+  }, [current, activeGroup]);
+  useEffect(() => {
+    if (!expanded) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") showMenu(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [expanded]);
+
   return (
-    <aside>
+    <aside className="pension-sidebar">
       <div className="brand">
         <b>MMP</b>
         <span>Pension</span>
+        <button
+          className="pension-menu-toggle"
+          aria-controls="pension-screens"
+          aria-expanded={expanded}
+          onClick={() => showMenu(!expanded)}
+        >
+          {expanded ? "Close screens" : "Open screens"}
+        </button>
       </div>
-      <div className="links">
-        {sections.map((s) => (
-          <button
-            key={s}
-            aria-label={s === "Search" ? "Search screens" : s}
-            onClick={() => open(s)}
-            aria-haspopup="dialog"
-          >
-            <svg
-              aria-hidden="true"
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+      <nav
+        id="pension-screens"
+        aria-label="Pension screens"
+        className={"pension-menu" + (expanded ? " is-open" : "")}
+      >
+        <button className="pension-group" onClick={open}>
+          Find a screen
+        </button>
+        {pensionOptions.map(({ title, options }) => (
+          <div key={title}>
+            <button
+              className="pension-group"
+              aria-expanded={group === title}
+              onClick={() => selectGroup(group === title ? undefined : title)}
             >
-              {icons[s]}
-            </svg>
-            {s}
-          </button>
+              {title}
+            </button>
+            {group === title && (
+              <ul>
+                {options.map(([, id]) => {
+                  const screen = route(id);
+                  return (
+                    <li key={id}>
+                      <Link
+                        to={screen.path}
+                        aria-current={id === current.id ? "page" : undefined}
+                        onClick={() => showMenu(false)}
+                      >
+                        {screen.title}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
         ))}
-      </div>
+      </nav>
     </aside>
   );
 }
@@ -242,7 +258,7 @@ function App() {
   }, [location.key, screen]);
   return (
     <>
-      <Sidebar open={open} />
+      <Sidebar current={screen} open={() => open("Search")} />
       <div className="workspace">
         <nav aria-label="Pension screen navigation">
           <button

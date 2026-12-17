@@ -21,10 +21,29 @@ export async function verify({
   const name = async (t) =>
     page.getByRole("heading", { name: t, exact: true }).first().waitFor();
   await go("CheckMenu");
-  await click("All screens");
-  assert.equal(await page.locator(".results a").count(), 48);
-  await input("Find a screen").fill("registers");
-  await input("Find a screen").press("Enter");
+  assert.equal(
+    await page
+      .getByRole("button", { name: /^(All screens|Find a screen)$/i })
+      .count(),
+    0,
+  );
+  const sidebar = page.getByRole("navigation", { name: "Pension screens" });
+  const groups = sidebar.locator("button[aria-expanded]");
+  const destinations = new Set();
+  for (const group of await groups.all()) {
+    if ((await group.getAttribute("aria-expanded")) === "false")
+      await group.click();
+    for (const link of await sidebar.getByRole("link").all()) {
+      destinations.add(await link.getAttribute("href"));
+    }
+  }
+  assert.equal(destinations.size, 48);
+  await sidebar
+    .getByRole("button", { name: "Check processing & reports" })
+    .click();
+  await sidebar
+    .getByRole("link", { name: "Check Registers", exact: true })
+    .click();
   await input("From Check Date").waitFor();
   await page.goBack();
   await name("Pension Check Menu");

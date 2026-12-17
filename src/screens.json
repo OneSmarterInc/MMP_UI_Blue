@@ -1,0 +1,605 @@
+[
+  {
+    "number": 30,
+    "file": "Adj40B",
+    "title": "Pension Adjudication 40B",
+    "fields": [
+      "Retirement Date:",
+      "First Payment Date:",
+      "Beneficiary ID:",
+      "(Or) Spouse Date of Birth:",
+      "(Or) Spouse Date of Birth:",
+      "QDRO EXISTS FOR THIS MEMB…",
+      "Recip Credits:",
+      "Past Credits:",
+      "Future Credits:",
+      "Total Pension Credits:",
+      "Vesting Credits:",
+      "Recip Credits:"
+    ],
+    "extra": 14,
+    "actions": ["btnAddBene", "Quote", "Adjudication", "Cancel"]
+  },
+  {
+    "number": 31,
+    "file": "Adj40C",
+    "title": "Pension Adjudication 40C",
+    "fields": [],
+    "grids": 2,
+    "actions": ["Select", "Select", "Close"]
+  },
+  {
+    "number": 32,
+    "file": "Adj40D",
+    "title": "Pension Adjudication 40D",
+    "fields": [
+      "Type:",
+      "Form:",
+      "BENEFIT CALCULATION RESUL…",
+      "Future Benefit $:",
+      "Other Benefit $:",
+      "Unadjusted Benefit $:",
+      "Unadjusted Benefit $:",
+      "QDRO Reduction $:",
+      "J & S Reduction $:",
+      "Member Benefit $:",
+      "Unadjusted Benefit $:",
+      "QDRO Reduction $:"
+    ],
+    "extra": 5,
+    "actions": ["ibtnLateAdjDtl", "Cancel", "Close"]
+  },
+  {
+    "number": 33,
+    "file": "BeneficiaryDetail",
+    "title": "Pension Beneficiary Maintenance",
+    "fields": [
+      "Beneficiary ID No:",
+      "Beneficiary SSN:",
+      "Last*First Name:",
+      "Address 1:",
+      "Address 2:",
+      "Address 3:",
+      "City, St, Zip 5+4:",
+      "City, St, Zip 5+4:",
+      "City, St, Zip 5+4:",
+      "City, St, Zip 5+4:",
+      "Phone:",
+      "Fax:"
+    ],
+    "extra": 14,
+    "actions": ["Save", "Cancel", "Delete"]
+  },
+  {
+    "number": 34,
+    "file": "BeneficiarySearch",
+    "title": "Beneficairy Search",
+    "fields": ["Enter Name, ID, or SSN:", "BoxFixEnterError"],
+    "actions": [
+      "Search",
+      "Recall Next",
+      "Recall Previous",
+      "Hide Beneficiaries",
+      "Select",
+      "Select",
+      "Add",
+      "Cancel"
+    ]
+  },
+  {
+    "number": 35,
+    "file": "BenefitCalc",
+    "title": "Pension Benefit Calculation",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Select"]
+  },
+  {
+    "number": 36,
+    "file": "CheckAlign",
+    "title": "Check Alignment",
+    "fields": ["BoxFixEnterError"],
+    "actions": ["Align", "Close"]
+  },
+  {
+    "number": 37,
+    "file": "CheckExtraction",
+    "title": "Pension Check Extraction",
+    "fields": [
+      "Plan:",
+      "Payment Period:",
+      "Message:",
+      "Print AS400 Proof Lists:"
+    ],
+    "actions": [
+      "Regular",
+      "Mid-Month",
+      "Bonus",
+      "Extract",
+      "Batch Extract",
+      "Print Proof Lists",
+      "Test Indicator",
+      "Cancel"
+    ]
+  },
+  {
+    "number": 38,
+    "file": "CheckMasterDetail",
+    "title": "Check Master Detail",
+    "fields": [
+      "Pension Number:",
+      "Please Select Demand Chec…",
+      "J & S Factor:",
+      "Early Reduction Amount:",
+      "Lump Sum Reduction Amount:",
+      "Lump Sum Pct:",
+      "QDRO Reduction Amount:",
+      "SS Benefit Amount:",
+      "# Payments To Date:",
+      "[mm/dd/yyyy]",
+      "Period:",
+      "[HomePhone]"
+    ],
+    "extra": 21,
+    "actions": [
+      "ibtnReductionDtl",
+      "Review",
+      "Cancel",
+      "Delete",
+      "Close",
+      "Yes",
+      "No",
+      "Select"
+    ]
+  },
+  {
+    "number": 39,
+    "file": "CheckMenu",
+    "title": "Pension Check Menu",
+    "fields": [],
+    "actions": [
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select"
+    ]
+  },
+  {
+    "number": 40,
+    "file": "CheckPrint",
+    "title": "Print Checks",
+    "fields": [
+      "Plan:",
+      "First Check Number:",
+      "Check Date:",
+      "Last Good Check Number pr…",
+      "Plan:"
+    ],
+    "actions": ["Print", "Cancel"]
+  },
+  {
+    "number": 41,
+    "file": "CheckPrintUpdate",
+    "title": "Check Printing Confirmation",
+    "fields": [],
+    "actions": ["Yes", "No", "Submit"]
+  },
+  {
+    "number": 42,
+    "file": "CheckProofs",
+    "title": "Pension Check Proofs",
+    "fields": ["Plan:", "Payment Period:"],
+    "actions": [
+      "Regular",
+      "Mid-Month",
+      "Bonus",
+      "Proof List",
+      "Balancing Report",
+      "Error Report",
+      "Close"
+    ]
+  },
+  {
+    "number": 43,
+    "file": "CheckRegisterSUB",
+    "title": "CheckRegisterSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 44,
+    "file": "CheckRegisters",
+    "title": "Pension Check Registers",
+    "fields": [
+      "From Check Date:",
+      "To Check Date:",
+      "Number of Copies:",
+      "AS400:",
+      "From Check Date:"
+    ],
+    "actions": [
+      "Regular",
+      "Manual",
+      "Both Manual & Regular (Def…",
+      "Both Check & EFT",
+      "EFT Only",
+      "Check Only",
+      "Check (Default)",
+      "Alpha"
+    ]
+  },
+  {
+    "number": 45,
+    "file": "CheckReports",
+    "title": "Pension Check Proofing Reports",
+    "fields": ["Plan:", "Payment Period:", "Message:"],
+    "actions": ["Regular", "Mid-Month", "Bonus", "Print", "Cancel"]
+  },
+  {
+    "number": 46,
+    "file": "CheckSearch",
+    "title": "Pension Check Search",
+    "fields": ["Enter Name, ID, or SSN:", "BoxFixEnterError"],
+    "actions": ["Search", "Recall Next", "Recall Previous", "Select"]
+  },
+  {
+    "number": 47,
+    "file": "CreditDetail",
+    "title": "Pension Credit Detail",
+    "fields": [
+      "Credits:",
+      "Credits:",
+      "Last Yr:",
+      "Vesting Credits:",
+      "Vesting Credits:",
+      "Wages:",
+      "Wages:",
+      "Pension Plan:",
+      "School Days:",
+      "School Days:",
+      "Pension Days:",
+      "Record Type:"
+    ],
+    "extra": 4,
+    "actions": [
+      "imgbtnShowEmployerPicker",
+      "ibVessel",
+      "Save",
+      "Cancel",
+      "Delete",
+      "Search",
+      "Cancel",
+      "Select"
+    ]
+  },
+  {
+    "number": 48,
+    "file": "DemandCheck",
+    "title": "Demand Check Entry",
+    "fields": [
+      "RPN:",
+      "[CurrYr]",
+      "[*LTD]",
+      "Pay Period:",
+      "Code:",
+      "Pay Period:",
+      "Check Status:",
+      "Check Status:",
+      "Check Status:",
+      "Pay Period:",
+      "Pay Period:",
+      "Pay Period:"
+    ],
+    "extra": 20,
+    "actions": ["Edit", "Calc", "Save", "Cancel", "Delete", "OK", "Cancel"]
+  },
+  {
+    "number": 49,
+    "file": "DemandED",
+    "title": "Demand Check Earnings And Deductions",
+    "fields": [
+      "Check Seq No:",
+      "Earning/Deduction:",
+      "Earning/Deduction Code:",
+      "Detail Seq No:",
+      "Amount:",
+      "Fed Taxable:",
+      "State Taxable:",
+      "City Taxable:"
+    ],
+    "actions": ["Review", "Cancel", "Delete"]
+  },
+  {
+    "number": 50,
+    "file": "DemandEDList",
+    "title": "Demand Earnings and Deductions List",
+    "fields": ["Earnings:", "Earnings:", "Deductions:"],
+    "actions": ["Refresh", "Close", "Select"]
+  },
+  {
+    "number": 51,
+    "file": "DemandList",
+    "title": "Demand Check Maintenance",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Select"]
+  },
+  {
+    "number": 52,
+    "file": "DemandProofs",
+    "title": "Pension Demand Proofs",
+    "fields": ["Plan:", "Payment Period:", "Message:"],
+    "actions": ["Regular", "Mid-Month", "Bonus", "Print", "Cancel"]
+  },
+  {
+    "number": 53,
+    "file": "EFTNoticeSUB",
+    "title": "EFTNoticeSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 56,
+    "file": "EarnAndDedDtl",
+    "title": "Pension Earnings And Deductions",
+    "fields": [
+      "Earning/Deduction:",
+      "Earning/Deduction Code:",
+      "Detail Seq No:",
+      "Start Date:",
+      "Start Date:",
+      "Amount:",
+      "Fed Taxable:",
+      "State Taxable:",
+      "City Taxable:",
+      "Creation Date:",
+      "Created By:",
+      "Updated Date:"
+    ],
+    "extra": 1,
+    "actions": ["Review", "Cancel", "Delete"]
+  },
+  {
+    "number": 57,
+    "file": "EarnAndDedList",
+    "title": "Earnings and Deductions List",
+    "fields": ["As Of:", "Earnings:", "Earnings:", "Deductions:"],
+    "actions": ["Refresh", "Select"]
+  },
+  {
+    "number": 58,
+    "file": "History",
+    "title": "Pension History",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Edit", "Select"]
+  },
+  {
+    "number": 59,
+    "file": "HoursDetail",
+    "title": "Hours Detail",
+    "fields": [
+      "Component:",
+      "Component:",
+      "Contribution Rate:",
+      "Receipt Date:",
+      "Receipt Date:",
+      "Deposit Date:",
+      "Work Type:",
+      "Work Type:",
+      "Work Type:",
+      "Unit:",
+      "Transaction:",
+      "Transaction:"
+    ],
+    "extra": 8,
+    "actions": ["Close"]
+  },
+  {
+    "number": 60,
+    "file": "NACheck",
+    "title": "Non-Adjudicated Check Build",
+    "fields": ["Enter Name, ID, or SSN:", "BoxFixEnterError"],
+    "actions": ["Search", "Hide Beneficiaries", "Select"]
+  },
+  {
+    "number": 61,
+    "file": "PaymentDetail",
+    "title": "Pension Payment History Detail",
+    "fields": [
+      "[CurrYr]",
+      "RPN:",
+      "RPN:",
+      "[CurrYr]",
+      "[*LTD]",
+      "[*LTD]",
+      "[*LTD]",
+      "[Form]",
+      "[Form]",
+      "[RECIPIENT TYPE]",
+      "[RECIPIENT TYPE]",
+      "Type Code:"
+    ],
+    "extra": 17,
+    "actions": ["Edit", "Close"]
+  },
+  {
+    "number": 62,
+    "file": "PaymentDetailED",
+    "title": "Pension Payment Earnings and Deductions",
+    "fields": ["Check Number:", "ID:", "Check Date:", "Pay Period:"],
+    "actions": []
+  },
+  {
+    "number": 63,
+    "file": "PaymentHistory",
+    "title": "Pension Recipient Payment History",
+    "fields": [
+      "[*LTD]",
+      "[*LTD]",
+      "[*LTD]",
+      "[*LTD]",
+      "[Form]",
+      "[RECIPIENT TYPE]"
+    ],
+    "actions": ["Select", "Submit", "Cancel"]
+  },
+  {
+    "number": 64,
+    "file": "PaymentHistoryReportSUB",
+    "title": "PaymentHistoryReportSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 65,
+    "file": "PaymentHistoryReports",
+    "title": "Pension Payment History Reports",
+    "fields": ["From:", "To:"],
+    "actions": ["Print", "Close"]
+  },
+  {
+    "number": 66,
+    "file": "PaymentMethods",
+    "title": "Pension Payment Methods",
+    "fields": [
+      "[SSN]",
+      "Bank ID:",
+      "Bank ID:",
+      "Gross Amount:",
+      "Bank Routing #:",
+      "Bank Routing #:",
+      "Creation Date:",
+      "Created By:",
+      "Updated Date:",
+      "Updated By:",
+      "AccountType1",
+      "City/St/Zip:"
+    ],
+    "extra": 13,
+    "actions": [
+      "rbBank1RF",
+      "New Bank",
+      "Review",
+      "Cancel",
+      "Delete",
+      "Save",
+      "Cancel"
+    ]
+  },
+  {
+    "number": 67,
+    "file": "PaymentMethodsList",
+    "title": "Pension Payment Methods List",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Select", "OK"]
+  },
+  {
+    "number": 68,
+    "file": "PaymentSearch",
+    "title": "Pension Payment Inquiry",
+    "fields": ["Enter Name, ID, or SSN:", "BoxFixEnterError"],
+    "actions": [
+      "Search",
+      "Recall Next",
+      "Recall Previous",
+      "btnExport",
+      "Select"
+    ]
+  },
+  {
+    "number": 69,
+    "file": "PrenoteListSUB",
+    "title": "PrenoteListSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 70,
+    "file": "ProofBalancingSUB",
+    "title": "ProofBalancingSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 71,
+    "file": "ProofListErrorsSUB",
+    "title": "ProofListErrorsSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 72,
+    "file": "ProofListSUB",
+    "title": "ProofListSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 73,
+    "file": "ReportGenerator",
+    "title": "Pension Reporting",
+    "fields": ["Eligibility Year:"],
+    "actions": ["AGE 60", "AGE 62", "AGE 65", "Clear LIST", "btnExport"]
+  },
+  {
+    "number": 74,
+    "file": "ReportsList",
+    "title": "Pension Reporting",
+    "fields": [],
+    "actions": [
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select",
+      "Select"
+    ]
+  },
+  {
+    "number": 75,
+    "file": "Select",
+    "title": "Pension Select",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Select"]
+  },
+  {
+    "number": 78,
+    "file": "VoidCheckListSUB",
+    "title": "VoidCheckListSUB",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "number": 81,
+    "file": "WageHistory",
+    "title": "Pension Wage History",
+    "fields": [],
+    "grids": 1,
+    "actions": ["Edit"]
+  },
+  {
+    "number": 82,
+    "file": "WorkHistory",
+    "title": "Pension Work History",
+    "fields": [],
+    "grids": 1,
+    "actions": ["btnExport", "Select"]
+  },
+  {
+    "number": 83,
+    "file": "YearDetail",
+    "title": "Pension Year Detail",
+    "fields": [],
+    "grids": 2,
+    "actions": ["Select"]
+  }
+]
